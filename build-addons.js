@@ -86,3 +86,4 @@ if (require.main === module) {
   }
 }
 module.exports = deploy
+module.exports.stopped = stopped

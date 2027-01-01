@@ -13,6 +13,21 @@ Die Nummern bezeichnen die jeweiligen Entwicklungsstände. Die Änderungen aus d
 
 Unter Windows mit Node.js 24 und npm im Stammverzeichnis `npm ci` ausführen. Für die Schriftzüge werden Arial und Georgia verwendet. Für Vesper zusätzlich Python 3 mit NumPy und OpenCV einrichten. Für die Kompilierung wird das MSFS 2024 SDK benötigt.
 
+## Paintshop auf dem Gaming-PC
+
+In `D:\BearAir` nach jeder Änderung den passenden Generator starten.
+
+| Flugzeug | Aufruf | Im MSFS 2024 Developer Mode öffnen |
+| --- | --- | --- |
+| Laboria | `Paintshop.cmd Development Laboria` | `D:\BearAir\Development\Laboria\BearAir.xml` |
+| Vesper | `Paintshop.cmd Development Vesper` | `D:\BearAir\Development\Vesper\Vesper.xml` |
+
+**Development** erzeugt die Projektquellen in einem temporären Verzeichnis und tauscht sie nach erfolgreicher Generierung im jeweiligen Entwicklungsprojekt aus. Änderungen am Design deshalb in den Generatoren oder unter `Grafik/` vornehmen. Im Project Editor nach Abschluss der Generierung **Build and Mount** wählen und die Lackierung erneut auswählen. Die Installation in `D:\fsim\AddOns` bleibt unverändert. Die Aktualisierung eines bereits geladenen Flugzeugs kann vom Modell abhängen.
+
+**Release** kompiliert den zuletzt erzeugten Entwicklungsstand bei geschlossenem Simulator und installiert ihn nach der Paketprüfung. Für Vesper `Paintshop.cmd Release Vesper`, für Laboria `Paintshop.cmd Release Laboria` verwenden. Bei Änderungen am Generator vorher erneut Development ausführen.
+
+Die älteren Aufrufe über `Build-AddOns.cmd` verwenden weiterhin die separaten Projekte `Laboria5` und `Vesper/Project4`. Sie können eine neuere Installation aus dem Entwicklungsprojekt wieder überschreiben.
+
 ## Laboria
 
 Das entpackte PMDG-Paint-Kit unter `PaintKit/` ablegen. Direkt darunter erwartet der Generator `Fuselage/`, `Generic/` und `Livery Template for export in FS2024/PMDG 737-800/`. Der PSD-Leser setzt die in `render5.js` angegebenen Dateinamen und Ebenen voraus.
@@ -38,7 +53,7 @@ Der Generator projiziert die Gestaltung über das 3D-Modell auf die vier Texturb
 
 ## Lokale Dateien
 
-### Build und Installation auf dem Gaming-PC
+### Frühere SDK-Projekte separat bauen
 
 Nach der Generierung im Ordner `D:\BearAir` bei geschlossenem Simulator ausführen. Die Skripte arbeiten mit den vorhandenen SDK-Projekten. Nach Designänderungen zuerst die Projektquellen aktualisieren.
 

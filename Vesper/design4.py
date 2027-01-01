@@ -14,7 +14,7 @@ def mesh(p):
  return pos,uv,read(p['indices']).reshape(-1,3)
 ps=a['meshes'][3]['primitives']
 import subprocess
-root=Path('Project4'); out=root/'PackageSources/SimObjects/Airplanes/c750/liveries/bearair/vesper'
+root=Path(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1]!='preview' else Path('Project4'); out=root/'PackageSources/SimObjects/Airplanes/c750/liveries/bearair/vesper'
 tex=out/'texture.fuselage'; thumb=out/'thumbnail'
 for d in [tex,thumb,root/'PackageDefinitions']:d.mkdir(parents=True,exist_ok=True)
 (root/'Vesper.xml').write_text(r'<Project Version="2" Name="bearair-c750-vesper" FolderName="Packages" MetadataFolderName="PackagesMetadata"><OutputDirectory>.</OutputDirectory><TemporaryOutputDirectory>_PackageInt</TemporaryOutputDirectory><Packages><Package>PackageDefinitions\bearair-c750-vesper.xml</Package></Packages></Project>')
@@ -123,5 +123,5 @@ def preview(side):
   cv.imwrite(str(thumb/(label+'.png')),card)
  img[img[:,:,3]==0,:3]=[73,60,44]
  return cv.resize(img[:,:,:3],(1250,324),interpolation=cv.INTER_AREA)
-cv.imwrite('sides4.jpg',np.vstack([preview(1),preview(-1)]),[cv.IMWRITE_JPEG_QUALITY,96])
+assert cv.imwrite(str(root/'sides4.jpg') if len(sys.argv)>1 and sys.argv[1]!='preview' else 'sides4.jpg',np.vstack([preview(1),preview(-1)]),[cv.IMWRITE_JPEG_QUALITY,96])
 
