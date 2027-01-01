@@ -1,0 +1,45 @@
+# BearAir Paintshop
+
+Zwei Lackierungen für Microsoft Flight Simulator 2024. Dieses Repository enthält die Generatoren und die BearAir-Gestaltung. Die Paint-Kits bleiben lokal.
+
+| Flugzeug | Kennung | Stand | SDK-Projekt |
+| --- | --- | --- | --- |
+| Laboria · PMDG 737-800 und BBJ2 | D-BEAR1 | 5 | `Laboria5/BearAir.xml` |
+| Vesper · Cessna Citation X (C750) | D-BEAR2 | 4 | `Vesper/Project4/Vesper.xml` |
+
+Die Nummern bezeichnen die jeweiligen Entwicklungsstände. Die Änderungen aus den Zwischenschritten sind eingearbeitet. Beide Generatoren können ohne frühere Builds gestartet werden.
+
+## Vorbereitung
+
+Unter Windows mit Node.js 24 und npm im Stammverzeichnis `npm ci` ausführen. Für die Schriftzüge werden Arial und Georgia verwendet. Für Vesper zusätzlich Python 3 mit NumPy und OpenCV einrichten. Für die Kompilierung wird das MSFS 2024 SDK benötigt.
+
+## Laboria
+
+Das entpackte PMDG-Paint-Kit unter `PaintKit/` ablegen. Direkt darunter erwartet der Generator `Fuselage/`, `Generic/` und `Livery Template for export in FS2024/PMDG 737-800/`. Der PSD-Leser setzt die in `render5.js` angegebenen Dateinamen und Ebenen voraus.
+
+```powershell
+node build5.js PaintKit Laboria5
+```
+
+Der zweite Pfad muss neu sein. Der Build prüft beide Varianten automatisch. Für eine erneute Prüfung dient `node pruefen.js Laboria5`.
+
+Farben, Kennung, Winglets und Breite der Wortmarke stehen in `bearair5.json`. Die Position des Namens an den vorderen Fenstern, die Leitwerksgeometrie und die beiden Triebwerkstatzen sind in `render5.js` festgelegt. Die älteren Werte `tailWidth` und `pawWidth` haben in diesem Stand keine Wirkung.
+
+## Vesper
+
+Das C750-Paint-Kit V1.4 unter `Vesper/Paint Kit V1.4/` entpacken. Die GLB-Datei muss eine Ebene darunter liegen (`*/*.glb`), die zugehörigen BaseColor-Dateien im Unterordner `textures/`.
+
+```powershell
+python -m pip install -r Vesper/requirements.txt
+python Vesper/design4.py
+```
+
+Der Generator projiziert die Gestaltung über das 3D-Modell auf die vier Texturbereiche. Er schreibt das Projekt unter `Vesper/Project4/` und die Seitenansichten nach `Vesper/sides4.jpg`. Ein erneuter Lauf überschreibt die erzeugten Dateien. Die Kennung steht in `Vesper/lettering.js` und im Auswahlnamen in `Vesper/design4.py`.
+
+## Lokale Dateien
+
+Das jeweilige XML-Projekt mit dem SDK kompilieren. Die Generatoren installieren nichts im Simulator.
+
+`Grafik/` enthält das Bärenlogo, die Tatze und die Schriftzüge. Laboria nutzt `Entwurf.png` als Vorlage für Auswahlbilder. Vespers Schriftzüge entstehen lokal aus SVG in `lettering.js`.
+
+Die Positivliste in `.gitignore` lässt nur ausdrücklich aufgeführte Dateien zu. Neue Quellen einzeln ergänzen und vor dem Commit mit `git status --short` prüfen. Originale, Modelle, Texturen, Vorschauen, SDK-Projekte, kompilierte Pakete und Archive bleiben lokal.
