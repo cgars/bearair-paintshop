@@ -38,7 +38,18 @@ Der Generator projiziert die Gestaltung über das 3D-Modell auf die vier Texturb
 
 ## Lokale Dateien
 
-Das jeweilige XML-Projekt mit dem SDK kompilieren. Die Generatoren installieren nichts im Simulator.
+### Build und Installation auf dem Gaming-PC
+
+Nach der Generierung im Ordner `D:\BearAir` bei geschlossenem Simulator ausführen. Die Skripte arbeiten mit den vorhandenen SDK-Projekten. Nach Designänderungen zuerst die Projektquellen aktualisieren.
+
+| Aufruf | Wirkung |
+| --- | --- |
+| `Build-AddOns.cmd` | Laboria und Vesper nacheinander kompilieren und installieren |
+| `Laboria5-build.cmd` | Nur Laboria |
+| `Vesper4-build.cmd` | Nur Vesper |
+| `Build-AddOns.cmd Both sync` | Bereits kompilierte Pakete prüfen und bei Abweichungen installieren |
+
+Der Build verwendet `D:\MSFS2024SDK\Tools\bin\fspackagetool.exe` mit der Steam-Option. Nach erfolgreicher Kompilierung prüft das Skript pro Paket Manifest, Layout, Dateianzahl und Größen. Es vergleicht SHA-256-Prüfsummen mit der Installation in `D:\fsim\AddOns`. Bei Änderungen ersetzt es den jeweiligen BearAir-Paketordner vollständig und sichert den alten Stand unter `D:\fsim\BearAir-backups`. Bei einer geänderten Paketstruktur die erwartete Dateianzahl in `build-addons.js` überprüfen. Direkte SDK-Aufrufe außerhalb der Skripte lösen keine Installation aus.
 
 `Grafik/` enthält das Bärenlogo, die Tatze und die Schriftzüge. Laboria nutzt `Entwurf.png` als Vorlage für Auswahlbilder. Vespers Schriftzüge entstehen lokal aus SVG in `lettering.js`.
 
