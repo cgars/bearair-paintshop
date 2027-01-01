@@ -6,6 +6,36 @@ const profiles=[
  ['Fuselage/PMDG_738_MSFS_fuselage_master_rev.psd',91,1,89,'F'],
  ['Generic/PMDG_NG3_TAIL_ALBD_rev.psd',27,2,26,'TAIL'],
  ['Generic/PMDG_NG3_ENG_ALBD_rev.psd',42,3,41,'ENG']]
+// Port fuselage: the PMDG wireframe skips a wedge between two UV islands.
+// Each pair gives the upper and lower edges at x=4610 + 100*i on F1.
+const portSeam = [
+ [4431,4561],[4437,4552],[4443,4544],[4449,4535],[4453,4527],
+ [4456,4520],[4460,4514],[4463,4509],[4466,4505],[4469,4500],
+ [4471,4496],[4474,4492],[4476,4490],[4479,4486],[4481,4484],[4483,4483]
+]
+async function portTitle(art,width){
+ const {data,info}=await sharp('Grafik/'+art+'.png').resize(width).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+ const pad=64,height=info.height+pad,stride=width*4
+ const result=Buffer.alloc(height*stride)
+ data.copy(result,pad*stride)
+ for(let x=0;x<Math.min(width,1500);x++){
+  const i=Math.floor(x/100),t=x/100-i
+  const [upper,lower]=portSeam[i].map((v,k)=>v*(1-t)+portSeam[i+1][k]*t)
+  // Sample the same stroke on both edges. Bleed into the unused strip
+  // for mipmaps, and fade the correction before the tagline.
+  const gap=lower-upper,split=upper+gap*.4
+  for(let y=4260-pad;y<4800;y++){
+   let src
+   if(y<=upper) src=y+gap*.4
+   else if(y<lower) src=split
+   else src=y-gap*.6*(4800-y)/(4800-lower)
+   const pos=src-4260,j=Math.floor(pos),f=pos-j
+   const dst=(y-4260+pad)*stride+x*4,idx=j*stride+x*4
+   for(let c=0;c<4;c++)result[dst+c]=Math.round((data[idx+c]||0)*(1-f)+(data[idx+stride+c]||0)*f)
+  }
+ }
+ return sharp(result,{raw:{width,height,channels:4}}).png().toBuffer()
+}
 async function render(kit,out){
  fs.mkdirSync(out,{recursive:true})
  for(const [file,count,start,end,part] of profiles){
@@ -34,7 +64,7 @@ async function render(kit,out){
      overlays.push({input:svg(S,S,'<g transform="matrix(1 -.128 0 1 2700 5346)">'+mark+'</g><g transform="matrix(-1 -.128 0 -1 3465 2522)">'+mark+'</g>'),left:0,top:0})
      for(const [art,w,x,y,x2] of [['Schrift',cfg.titleWidth,4610,4260,4500]]){
       const meta=await sharp('Grafik/'+art+'.png').metadata()
-      await place(art,w,x,y)
+      overlays.push({input:await portTitle(art,w),left:x,top:y-64})
       await place(art,w,x2,7770-y-Math.round(w*meta.height/meta.width),180)
      }
     }
